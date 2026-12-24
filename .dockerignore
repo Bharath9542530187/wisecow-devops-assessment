@@ -1,0 +1,6 @@
+﻿.git
+backups/
+kubernetes/tls/
+__pycache__/
+*.pyc
+.env
