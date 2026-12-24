@@ -31,5 +31,6 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/wisecow-app:latest
-            ghcr.io/${{ github.repository_owner }}/wisecow-app:${{ github.sha }}
+            ghcr.io/bharath9542530187/wisecow-app:latest
+            ghcr.io/bharath9542530187/wisecow-app:${{ github.sha }}
+
