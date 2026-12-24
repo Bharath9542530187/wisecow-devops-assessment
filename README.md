@@ -1,28 +1,88 @@
-# Cow wisdom web server
+ # Wisecow – DevOps Deployment Project
 
-## Prerequisites
+A containerized Wisecow application deployed on Kubernetes with automated CI/CD, GitHub Container Registry, and HTTPS/TLS support.
 
+## Project Architecture
+
+**Technologies Used**
+- Docker – Application containerization
+- Kubernetes – Container orchestration
+- GitHub Actions – CI/CD automation
+- GitHub Container Registry (GHCR) – Docker image storage
+- NGINX – HTTPS reverse proxy
+- TLS Secret – Secure communication
+- Python – Application health checking and backup automation
+
+## Project Implementation
+
+### 1. Docker Containerization
+- Created a Dockerfile for the Wisecow application.
+- Built and published the Docker image to GHCR.
+
+### 2. Kubernetes Deployment
+- Created Kubernetes Deployment with 2 replicas.
+- Configured container port 4499.
+- Configured Kubernetes NodePort services.
+
+**Application endpoints:**
+- HTTP: http://localhost:30449
+- HTTPS: https://localhost:30443
+
+### 3. CI/CD with GitHub Actions
+- Created an automated GitHub Actions workflow.
+- Workflow triggers on pushes to the main branch.
+- Builds Docker images automatically.
+- Pushes images to GitHub Container Registry.
+- Publishes `latest` and commit SHA image tags.
+
+### 4. HTTPS/TLS Configuration
+- Configured NGINX for HTTPS communication.
+- Created a TLS Secret for certificate management.
+- Exposed HTTPS through Kubernetes NodePort 30443.
+
+Note: The project uses a self-signed certificate, so browsers may display a security warning.
+
+### 5. Python Automation
+- Application health checker: `scripts/app_health_check.py`
+- Automated backup script: `scripts/automated_backup.py`
+
+## Project Structure
+
+```text
+wisecow/
+├── .github/
+│   └── workflows/
+│       └── docker-build.yml
+├── kubernetes/
+│   └── deployment.yaml
+├── scripts/
+│   ├── app_health_check.py
+│   └── automated_backup.py
+├── Dockerfile
+└── README.md
 ```
-sudo apt install fortune-mod cowsay -y
+
+## Verification
+
+Kubernetes deployment:
+```bash
+kubectl get deployments
+kubectl get pods
+kubectl get services
 ```
 
-## How to use?
+Application health check:
+```bash
+python scripts/app_health_check.py
+```
 
-1. Run `./wisecow.sh`
-2. Point the browser to server port (default 4499)
+Expected result:
+```text
+APPLICATION UP - HTTP 200
+```
 
-## What to expect?
-![wisecow](https://github.com/nyrahul/wisecow/assets/9133227/8d6bfde3-4a5a-480e-8d55-3fef60300d98)
+## Repository
 
-# Problem Statement
-Deploy the wisecow application as a k8s app
+GitHub: https://github.com/Bharath9542530187/wisecow-devops-assessment
 
-## Requirement
-1. Create Dockerfile for the image and corresponding k8s manifest to deploy in k8s env. The wisecow service should be exposed as k8s service.
-2. Github action for creating new image when changes are made to this repo
-3. [Challenge goal]: Enable secure TLS communication for the wisecow app.
-
-## Expected Artifacts
-1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
-2. Github repo with corresponding github action.
-3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+**Project Status:** Deployment and application health check verified.
